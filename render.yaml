@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: teacher-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # you type the value in the Render dashboard, not here
+
+  - type: web
+    name: teacher-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: BACKEND_URL
+        sync: false          # paste the backend's public URL, for example https://teacher-backend.onrender.com
