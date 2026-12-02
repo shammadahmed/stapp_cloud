@@ -1,9 +1,20 @@
 import os
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from groq import Groq
 
 app = FastAPI(title="Python Teacher API")
+
+
+# Allow the Vercel frontend to communicate with this API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 MODEL = os.environ.get("MODEL", "openai/gpt-oss-120b")
 SYSTEM = "You are a friendly Python teacher. Answer in 2 short sentences."
