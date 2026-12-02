@@ -4,7 +4,7 @@ import streamlit as st
 
 # Inside docker compose the backend is reachable by its service name: "backend".
 # On your own computer (no Docker) set BACKEND_URL=http://localhost:8000
-BACKEND_URL = os.environ.get("BACKEND_URL", "http://backend:8000")
+BACKEND_URL = os.environ.get("BACKEND_URL", "http://backend:9000")
 
 st.set_page_config(page_title="Python Teacher", page_icon="🐍")
 st.title("🐍 Python Teacher")
