@@ -5,7 +5,7 @@ from groq import Groq
 
 app = FastAPI(title="Python Teacher API")
 
-MODEL = os.environ.get("MODEL", "llama-3.1-8b-instant")
+MODEL = os.environ.get("MODEL", "openai/gpt-oss-120b")
 SYSTEM = "You are a friendly Python teacher. Answer in 2 short sentences."
 
 
